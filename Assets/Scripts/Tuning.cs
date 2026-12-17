@@ -25,4 +25,24 @@ public static class Tuning
     /// Player shoot cooldown in seconds.
     /// </summary>
     public const float shootCooldown = 0.5f;
+
+    /// <summary>
+    /// X-axis screen boundary minimum (left).
+    /// </summary>
+    public const float minX = -8f;
+
+    /// <summary>
+    /// X-axis screen boundary maximum (right).
+    /// </summary>
+    public const float maxX = 8f;
+
+    /// <summary>
+    /// Y-axis screen boundary minimum (bottom).
+    /// </summary>
+    public const float minY = -4.5f;
+
+    /// <summary>
+    /// Y-axis screen boundary maximum (top).
+    /// </summary>
+    public const float maxY = 4.5f;
 }
