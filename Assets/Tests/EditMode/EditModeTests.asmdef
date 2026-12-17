@@ -1,0 +1,13 @@
+{
+  "name": "EditModeTests",
+  "references": [
+    "Scripts",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "executionEngine": "Mono",
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "includePlatforms": ["Editor"]
+}
