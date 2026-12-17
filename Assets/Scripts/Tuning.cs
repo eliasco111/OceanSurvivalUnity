@@ -70,4 +70,14 @@ public static class Tuning
     /// Maximum Y position for spawning.
     /// </summary>
     public const float maxSpawnY = 4.0f;
+
+    /// <summary>
+    /// Score awarded for collecting a Food object.
+    /// </summary>
+    public const int scorePerFood = 10;
+
+    /// <summary>
+    /// Scale growth increment per Food collected.
+    /// </summary>
+    public const float scaleGrowthPerFood = 0.05f;
 }
