@@ -890,7 +890,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -100
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1955448553306655712, guid: ff8dbae005f11774e9201e7b5e952647, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1342,7 +1342,7 @@ GameObject:
   - component: {fileID: 1889871542}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1377,7 +1377,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1540,6 +1540,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55493343e6e4f5a46927b988177f00fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Scripts::Spawner
+  foodPrefab: {fileID: 8545030405675499233, guid: 01903bb087f272f409615ff29c4dd0df, type: 3}
+  garbagePrefab: {fileID: 9111252004552095843, guid: a62b1574a3f71b04cb89e72c5b776482, type: 3}
+  predatorPrefab: {fileID: 4840378292250371535, guid: 5fe3000b1fc573648ba463888e2ce948, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

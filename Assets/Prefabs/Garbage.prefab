@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3532687268440331087}
   m_Layer: 0
   m_Name: Garbage
-  m_TagString: Untagged
+  m_TagString: Garbage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -141,3 +141,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55493343e6e4f5a46927b988177f00fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Scripts::Spawner
+  foodPrefab: {fileID: 0}
+  garbagePrefab: {fileID: 0}
+  predatorPrefab: {fileID: 0}

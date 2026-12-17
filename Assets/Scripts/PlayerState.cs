@@ -27,6 +27,11 @@ public class PlayerState : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
     /// <summary>
+    /// Reference to the UIManager instance.
+    /// </summary>
+    private UIManager uiManager;
+
+    /// <summary>
     /// Called before the first frame update. Initializes state.
     /// </summary>
     private void Awake()
@@ -34,8 +39,40 @@ public class PlayerState : MonoBehaviour
         currentLives = Tuning.initialLives;
         score = 0;
         currentScale = Vector3.one;
-
         spriteRenderer = GetComponent<SpriteRenderer>();
+        uiManager = FindObjectOfType<UIManager>();
+    }
+
+    /// <summary>
+    /// Called when a trigger enters the player collider.
+    /// Switches on the trigger tag to dispatch to the appropriate handler.
+    /// </summary>
+    /// <param name="other">The Collider2D entering the trigger.</param>
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        switch (other.gameObject.tag)
+        {
+            case "Food":
+                HandleFoodCollision();
+                Destroy(other.gameObject);
+                break;
+            case "Garbage":
+                HandleGarbageCollision();
+                if (uiManager != null)
+                {
+                    uiManager.UpdateHeartVisuals();
+                }
+                Destroy(other.gameObject);
+                break;
+            case "Predator":
+                HandlePredatorCollision();
+                if (uiManager != null)
+                {
+                    uiManager.UpdateHeartVisuals();
+                }
+                Destroy(other.gameObject);
+                break;
+        }
     }
 
     /// <summary>
@@ -75,25 +112,6 @@ public class PlayerState : MonoBehaviour
         score = 0;
         currentScale = Vector3.one;
     }
-
-    /// <summary>
-    /// Called when a trigger enters the player collider.
-    /// Switches on the trigger tag to dispatch to the appropriate handler.
-    /// </summary>
-    /// <param name="other">The Collider2D entering the trigger.</param>
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        switch (other.gameObject.tag)
-        {
-            case "Food":
-                HandleFoodCollision();
-                break;
-            case "Garbage":
-                HandleGarbageCollision();
-                break;
-            case "Predator":
-                HandlePredatorCollision();
-                break;
-        }
-    }
 }
+
+
