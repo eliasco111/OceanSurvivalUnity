@@ -52,7 +52,7 @@ public class UIManager : MonoBehaviour
     /// Updates heart sprite visibility/alpha based on currentLives.
     /// Show the first 'lives' hearts, hide the rest.
     /// </summary>
-    private void UpdateHeartVisuals()
+    public void UpdateHeartVisuals()
     {
         if (playerState == null) return;
 

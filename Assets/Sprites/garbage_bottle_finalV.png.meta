@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b040dfd8233014b4d8a60201311bc1bf
+guid: ac16de29e05ab7c49a0d635929fbb877
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5082740649671923913
-    second: Garbage_0
+      213: -5258356089247288467
+    second: garbage_bottle_finalV_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Garbage_0
+      name: garbage_bottle_finalV_0
       rect:
         serializedVersion: 2
         x: 167
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 737edd20f4a7679b0800000000000000
-      internalID: -5082740649671923913
+      spriteID: d6337ed2ff09607b0800000000000000
+      internalID: -5258356089247288467
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Garbage_0: -5082740649671923913
+      garbage_bottle_finalV_0: -5258356089247288467
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
