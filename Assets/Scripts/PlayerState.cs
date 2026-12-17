@@ -113,5 +113,3 @@ public class PlayerState : MonoBehaviour
         currentScale = Vector3.one;
     }
 }
-
-

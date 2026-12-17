@@ -24,6 +24,17 @@ using UnityEngine;
         float spawnY = Random.Range(Tuning.minSpawnY, Tuning.maxSpawnY);
         Vector3 spawnPos = new Vector3(spawnX, spawnY, 0f);
         GameObject spawned = Instantiate(selectedPrefab, spawnPos, Quaternion.identity);
+        // Set scale for Food and Garbage to 0.5x
+        if (selectedType == ObjectType.Food || selectedType == ObjectType.Garbage) {
+            spawned.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
+        }
+        // Flip predator spawning from left edge to face right
+        if (selectedType == ObjectType.Predator && spawnOnLeft) {
+            SpriteRenderer sr = spawned.GetComponent<SpriteRenderer>();
+            if (sr != null) {
+                sr.flipX = true;
+            }
+        }
         ObjectMover mover = spawned.GetComponent<ObjectMover>();
         if (mover == null) {
             mover = spawned.AddComponent<ObjectMover>();

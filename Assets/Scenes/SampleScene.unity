@@ -1377,7 +1377,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -1549,9 +1549,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
+  - {fileID: 1180245989}
   - {fileID: 1939317577}
   - {fileID: 1889871541}
   - {fileID: 1427405875}
-  - {fileID: 1180245989}
   - {fileID: 1872384968}
   - {fileID: 462161460}
