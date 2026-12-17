@@ -1062,6 +1062,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1427405875}
   - component: {fileID: 1427405876}
+  - component: {fileID: 1427405877}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1101,6 +1102,18 @@ MonoBehaviour:
   - {fileID: 1015354938}
   - {fileID: 565532546}
   exitButton: {fileID: 1793285481}
+--- !u!114 &1427405877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427405874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 003cde2f11bba1b459fcf7a511784693, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::GameManager
 --- !u!1 &1793285479
 GameObject:
   m_ObjectHideFlags: 0
@@ -1340,6 +1353,7 @@ GameObject:
   - component: {fileID: 1889871539}
   - component: {fileID: 1889871538}
   - component: {fileID: 1889871542}
+  - component: {fileID: 1889871543}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1496,6 +1510,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c229ff93f918004fba522dbb352db7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Scripts::PlayerController
+--- !u!114 &1889871543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1889871537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47262f0a3ece15c498e16bf003bcaedd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Scripts::PlayerState
+  currentLives: 0
+  score: 0
+  currentScale: {x: 0, y: 0, z: 0}
 --- !u!1 &1939317575
 GameObject:
   m_ObjectHideFlags: 0
