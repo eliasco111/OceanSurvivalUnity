@@ -151,7 +151,8 @@ public class UIManager : MonoBehaviour
 
         // Add Text component for "You Lose" message
         Text loseText = panel.AddComponent<Text>();
-        loseText.font = Resources.GetBuiltinFont("Arial.ttf");
+        // Use built-in Arial font resource as fallback (avoids CS0117)
+        loseText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         loseText.color = Color.red;
         loseText.fontSize = 40;
         loseText.alignment = TextAnchor.MiddleCenter;
@@ -183,7 +184,8 @@ public class UIManager : MonoBehaviour
 
         // Add Text component for "You Win" message
         Text winText = win.AddComponent<Text>();
-        winText.font = Resources.GetBuiltinFont("Arial.ttf");
+        // Use built-in Arial font resource as fallback (avoids CS0117)
+        winText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         winText.color = new Color(0.5f, 0.8f, 0.1f); // bright green/gold
         winText.fontSize = 40;
         winText.alignment = TextAnchor.MiddleCenter;
