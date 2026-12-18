@@ -160,7 +160,7 @@ public class UIManager : MonoBehaviour
         loseText.text = "You're swimming with the fishes! - You Lose";
         loseText.color = Color.red;
         loseText.fontSize = 32;
-        loseText.alignment = TextAlignmentOptions.Center;
+        loseText.alignment = TextAnchor.MiddleCenter;
 
         // Center and scale the text RectTransform properly
         RectTransform textRect = textGO.GetComponent<RectTransform>();
@@ -204,7 +204,7 @@ public class UIManager : MonoBehaviour
         winText.text = "You have become the apex predator - You Win!";
         winText.color = new Color(0.5f, 0.8f, 0.1f); // bright green/gold
         winText.fontSize = 32;
-        winText.alignment = TextAlignmentOptions.Center;
+        winText.alignment = TextAnchor.MiddleCenter;
 
         // Center and scale the text RectTransform properly
         RectTransform winTextRect = winTextGO.GetComponent<RectTransform>();
