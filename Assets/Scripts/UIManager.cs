@@ -149,16 +149,27 @@ public class UIManager : MonoBehaviour
         Image backgroundImage = panel.AddComponent<Image>();
         backgroundImage.color = new Color(0f, 0f, 0f, 0.7f);
 
-        // Add Text component for "You Lose" message
-        Text loseText = panel.AddComponent<Text>();
-        // Use built-in Arial font resource as fallback (avoids CS0117)
-        loseText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        loseText.color = Color.red;
-        loseText.fontSize = 40;
-        loseText.alignment = TextAnchor.MiddleCenter;
-        loseText.text = "You're swimming with the fishes!\n- You Lose";
+        // Create a child GameObject for the label text
+        GameObject textGO = new GameObject("GameOverText");
+        textGO.transform.SetParent(panel.transform, false);
 
-        // RectTransform for layout
+        // Attach the Text component to the child GameObject
+        Text loseText = textGO.AddComponent<Text>();
+        // Use built-in LegacyRuntime font resource as fallback (avoids CS0117)
+        loseText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        loseText.text = "You're swimming with the fishes! - You Lose";
+        loseText.color = Color.red;
+        loseText.fontSize = 32;
+        loseText.alignment = TextAlignmentOptions.Center;
+
+        // Center and scale the text RectTransform properly
+        RectTransform textRect = textGO.GetComponent<RectTransform>();
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.sizeDelta = new Vector2(600, 100);
+        textRect.anchoredPosition = Vector2.zero;
+
+        // RectTransform for the panel layout
         RectTransform rectTransform = panel.GetComponent<RectTransform>();
         rectTransform.anchorMin = Vector2.zero;
         rectTransform.anchorMax = Vector2.one;
@@ -182,16 +193,27 @@ public class UIManager : MonoBehaviour
         Image backgroundImage = win.AddComponent<Image>();
         backgroundImage.color = new Color(0f, 0f, 0f, 0.7f);
 
-        // Add Text component for "You Win" message
-        Text winText = win.AddComponent<Text>();
-        // Use built-in Arial font resource as fallback (avoids CS0117)
-        winText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        winText.color = new Color(0.5f, 0.8f, 0.1f); // bright green/gold
-        winText.fontSize = 40;
-        winText.alignment = TextAnchor.MiddleCenter;
-        winText.text = "You have become the apex predator!\n- You Win!";
+        // Create a child GameObject for the label text
+        GameObject winTextGO = new GameObject("WinText");
+        winTextGO.transform.SetParent(win.transform, false);
 
-        // RectTransform for layout
+        // Attach the Text component to the child GameObject
+        Text winText = winTextGO.AddComponent<Text>();
+        // Use built-in LegacyRuntime font resource as fallback (avoids CS0117)
+        winText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        winText.text = "You have become the apex predator - You Win!";
+        winText.color = new Color(0.5f, 0.8f, 0.1f); // bright green/gold
+        winText.fontSize = 32;
+        winText.alignment = TextAlignmentOptions.Center;
+
+        // Center and scale the text RectTransform properly
+        RectTransform winTextRect = winTextGO.GetComponent<RectTransform>();
+        winTextRect.anchorMin = Vector2.zero;
+        winTextRect.anchorMax = Vector2.one;
+        winTextRect.sizeDelta = new Vector2(600, 100);
+        winTextRect.anchoredPosition = Vector2.zero;
+
+        // RectTransform for the panel layout
         RectTransform rectTransform = win.GetComponent<RectTransform>();
         rectTransform.anchorMin = Vector2.zero;
         rectTransform.anchorMax = Vector2.one;
