@@ -16,6 +16,7 @@ public static class Tuning
     public const float maxSpawnY = 5.0f;
     public const float initialPlayerScale = 0.333f;
     public const float growthFactor = 1.1f;
+    public const float itemBaseScale = 0.3f;
     public const float predatorBaseScale = 0.5f;
     public const int initialLives = 5;
     public const int initialScore = 0;

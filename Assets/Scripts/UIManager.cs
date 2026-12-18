@@ -176,6 +176,10 @@ public class UIManager : MonoBehaviour
         rectTransform.sizeDelta = new Vector2(400, 200);
         rectTransform.anchoredPosition = Vector2.zero;
 
+        // Ensure the panel's Image does not intercept UI clicks
+        Image panelImage = panel.GetComponent<Image>();
+        if (panelImage != null) panelImage.raycastTarget = false;
+
         return panel;
     }
 
@@ -220,6 +224,10 @@ public class UIManager : MonoBehaviour
         rectTransform.sizeDelta = new Vector2(400, 200);
         rectTransform.anchoredPosition = Vector2.zero;
 
+        // Ensure the panel's Image does not intercept UI clicks
+        Image winImage = win.GetComponent<Image>();
+        if (winImage != null) winImage.raycastTarget = false;
+
         return win;
     }
 
@@ -229,9 +237,12 @@ public class UIManager : MonoBehaviour
     public void ShowGameOver()
     {
         if (gameOverPanel != null)
+        {
             gameOverPanel.SetActive(true);
-        if (winPanel != null)
-            winPanel.SetActive(false);
+            // Ensure exit button is on top of the overlay
+            if (exitButton != null) exitButton.transform.SetAsLastSibling();
+        }
+        if (winPanel != null) winPanel.SetActive(false);
     }
 
     /// <summary>
@@ -239,10 +250,10 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void ShowWin()
     {
-        if (winPanel != null)
-            winPanel.SetActive(true);
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(false);
+        if (winPanel != null) winPanel.SetActive(true);
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        // Ensure exit button is on top of the overlay
+        if (exitButton != null) exitButton.transform.SetAsLastSibling();
     }
 
     /// <summary>

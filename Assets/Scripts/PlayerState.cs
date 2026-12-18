@@ -140,5 +140,7 @@ public class PlayerState : MonoBehaviour
         score = Tuning.initialScore;
         currentScale = Vector3.one * Tuning.initialPlayerScale;
         transform.localScale = Vector3.one * Tuning.initialPlayerScale;
+        // Recenter player at center of screen
+        transform.position = Vector3.zero;
     }
 }
