@@ -102,4 +102,94 @@ public class PlayerStateTests
         // Cleanup
         Object.DestroyImmediate(playerState.gameObject);
     }
+
+    /// <summary>
+    /// Test 5: Initial player scale is Tuning.initialPlayerScale (0.333f).
+    /// </summary>
+    [Test]
+    public void InitialPlayerScale_IsCorrect()
+    {
+        // Arrange
+        var playerState = new GameObject().AddComponent<PlayerState>();
+
+        // Assert
+        Assert.AreEqual(Tuning.initialPlayerScale, playerState.currentScale.x, "Initial player scale X should be Tuning.initialPlayerScale");
+        Assert.AreEqual(Tuning.initialPlayerScale, playerState.currentScale.y, "Initial player scale Y should be Tuning.initialPlayerScale");
+        Assert.AreEqual(Tuning.initialPlayerScale, playerState.currentScale.z, "Initial player scale Z should be Tuning.initialPlayerScale");
+
+        // Cleanup
+        Object.DestroyImmediate(playerState.gameObject);
+    }
+
+    /// <summary>
+    /// Test 6: HandleFoodCollision increases score by foodScoreValue and multiplies scale by growthFactor.
+    /// </summary>
+    [Test]
+    public void FoodCollision_IncreasesScoreAndScale()
+    {
+        // Arrange
+        var playerState = new GameObject().AddComponent<PlayerState>();
+
+        // Act
+        playerState.HandleFoodCollision();
+
+        // Assert
+        Assert.AreEqual(Tuning.foodScoreValue, playerState.score, "Score should equal foodScoreValue");
+        Assert.AreEqual(Tuning.initialPlayerScale * Tuning.growthFactor, playerState.currentScale.x, "Scale X should be initialScale * growthFactor");
+        Assert.AreEqual(Tuning.initialPlayerScale * Tuning.growthFactor, playerState.currentScale.y, "Scale Y should be initialScale * growthFactor");
+        Assert.AreEqual(Tuning.initialPlayerScale * Tuning.growthFactor, playerState.currentScale.z, "Scale Z should be initialScale * growthFactor");
+
+        // Cleanup
+        Object.DestroyImmediate(playerState.gameObject);
+    }
+
+    /// <summary>
+    /// Test 7: Apex predator eating - player with larger scale eats predator and gains score/growth.
+    /// </summary>
+    [Test]
+    public void ApexPredator_Eating()
+    {
+        // Arrange
+        var playerState = new GameObject().AddComponent<PlayerState>();
+        var predator = new GameObject();
+        predator.AddComponent<SpriteRenderer>(); // Just need the game object with tag
+
+        // Set player scale to be larger than predatorBaseScale (1.0f)
+        playerState.transform.localScale = new Vector3(2.0f, 2.0f, 2.0f);
+        playerState.currentScale = playerState.transform.localScale;
+
+        // Act
+        playerState.HandlePredatorCollision(predator);
+
+        // Assert - should have eaten the predator: score increased and scale grown
+        Assert.IsTrue(playerState.score > 0, "Score should have been increased after eating predator");
+        Assert.IsTrue(playerState.currentScale.x > 2.0f, "Player scale should have grown after eating predator");
+
+        // Cleanup
+        Object.DestroyImmediate(playerState.gameObject);
+        Object.DestroyImmediate(predator);
+    }
+
+    /// <summary>
+    /// Test 8: Win condition - score reaches winScore (150).
+    /// </summary>
+    [Test]
+    public void WinCondition_ReachesWinScore()
+    {
+        // Arrange
+        var playerState = new GameObject().AddComponent<PlayerState>();
+
+        // Act: Add enough score to reach winScore
+        // Each food is worth foodScoreValue (10), need 15 foods to reach 150
+        for (int i = 0; i < 15; i++)
+        {
+            playerState.HandleFoodCollision();
+        }
+
+        // Assert
+        Assert.AreEqual(Tuning.winScore, playerState.score, "Score should reach winScore");
+
+        // Cleanup
+        Object.DestroyImmediate(playerState.gameObject);
+    }
 }

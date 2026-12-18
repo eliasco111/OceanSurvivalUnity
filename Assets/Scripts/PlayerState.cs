@@ -37,8 +37,9 @@ public class PlayerState : MonoBehaviour
     private void Awake()
     {
         currentLives = Tuning.initialLives;
-        score = 0;
-        currentScale = Vector3.one;
+        score = Tuning.initialScore;
+        currentScale = Vector3.one * Tuning.initialPlayerScale;
+        transform.localScale = Vector3.one * Tuning.initialPlayerScale;
         spriteRenderer = GetComponent<SpriteRenderer>();
         uiManager = FindObjectOfType<UIManager>();
     }
@@ -65,7 +66,7 @@ public class PlayerState : MonoBehaviour
                 Destroy(other.gameObject);
                 break;
             case "Predator":
-                HandlePredatorCollision();
+                HandlePredatorCollision(other.gameObject);
                 if (uiManager != null)
                 {
                     uiManager.UpdateHeartVisuals();
@@ -76,13 +77,14 @@ public class PlayerState : MonoBehaviour
     }
 
     /// <summary>
-    /// Increases score by Tuning.scorePerFood and scale by Tuning.scaleGrowthPerFood.
-    /// Meant to be called from collision event handlers.
+    /// Increases score by Tuning.foodScoreValue and multiplies scale by Tuning.growthFactor.
+    /// Meant to be called from collision event handlers (Apex Mode).
     /// </summary>
     public void HandleFoodCollision()
     {
-        score += Tuning.scorePerFood;
-        currentScale += new Vector3(Tuning.scaleGrowthPerFood, Tuning.scaleGrowthPerFood, Tuning.scaleGrowthPerFood);
+        score += Tuning.foodScoreValue;
+        transform.localScale *= Tuning.growthFactor;
+        currentScale = transform.localScale;
     }
 
     /// <summary>
@@ -104,12 +106,39 @@ public class PlayerState : MonoBehaviour
     }
 
     /// <summary>
+    /// Handles predator collision with Apex Mode logic.
+    /// Compares player scale vs predator scale.
+    /// If Player Scale > Predator Scale (Apex Mode): eats predator (+score, +growth) and destroys predator.
+    /// If Player Scale <= Predator Scale: loses all lives, Game Over.
+    /// </summary>
+    /// <param name="predator">The predator game object that collided with the player.</param>
+    public void HandlePredatorCollision(GameObject predator)
+    {
+        // Compare player scale with predator base scale
+        float playerScaleX = transform.localScale.x;
+        float predatorScale = Tuning.predatorBaseScale;
+
+        if (playerScaleX > predatorScale)
+        {
+            // Apex Mode: Player is larger than predator - eat the predator!
+            HandleFoodCollision();
+            Destroy(predator);
+        }
+        else
+        {
+            // Player is smaller or equal - lose all lives
+            currentLives = 0;
+        }
+    }
+
+    /// <summary>
     /// Resets all state to initial values.
     /// </summary>
     public void ResetState()
     {
         currentLives = Tuning.initialLives;
-        score = 0;
-        currentScale = Vector3.one;
+        score = Tuning.initialScore;
+        currentScale = Vector3.one * Tuning.initialPlayerScale;
+        transform.localScale = Vector3.one * Tuning.initialPlayerScale;
     }
 }

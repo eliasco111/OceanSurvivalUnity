@@ -14,10 +14,10 @@ public class UIManager : MonoBehaviour
     private PlayerState playerState;
 
     /// <summary>
-    /// Array of heart sprite renderers to show/hide based on lives.
-    /// Assign in the Inspector: top-left heart icons.
+    /// Array of heart UI images to show/hide based on lives.
+    /// Assign in the Inspector: top-left heart icons (UI Image components).
     /// </summary>
-    public SpriteRenderer[] hearts;
+    public Image[] heartImages;
 
     /// <summary>
     /// Reference to the Exit button UI element.
@@ -35,7 +35,7 @@ public class UIManager : MonoBehaviour
         // Ensure hearts array is initialized
         if (hearts == null || hearts.Length == 0)
         {
-            hearts = new SpriteRenderer[0];
+            heartImages = new Image[0];
         }
 
         // Initialize heart visibility based on starting lives
@@ -49,27 +49,28 @@ public class UIManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Updates heart sprite visibility/alpha based on currentLives.
+    /// Updates heart UI image visibility/alpha based on currentLives.
     /// Show the first 'lives' hearts, hide the rest.
     /// </summary>
-    public void UpdateHeartVisuals()
+    /// <param name="currentLives">Current player lives (optional; uses playerState.currentLives if not provided)</param>
+    public void UpdateHeartVisuals(int currentLives = -1)
     {
         if (playerState == null) return;
 
-        for (int i = 0; i < hearts.Length; i++)
+        int lives = (currentLives >= 0) ? currentLives : playerState.currentLives;
+
+        for (int i = 0; i < heartImages.Length; i++)
         {
-            if (i < playerState.currentLives)
+            if (i < lives)
             {
                 // Show heart: enable and set alpha to 1
-                hearts[i].enabled = true;
-                Color c = hearts[i].color;
-                c.a = 1f;
-                hearts[i].color = c;
+                heartImages[i].enabled = true;
+                heartImages[i].color = Color.white;
             }
             else
             {
                 // Hide heart: disable
-                hearts[i].enabled = false;
+                heartImages[i].enabled = false;
             }
         }
     }

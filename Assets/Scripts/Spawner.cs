@@ -1,4 +1,5 @@
 using UnityEngine;
+
  public enum ObjectType { Food, Garbage, Predator }
   public class Spawner : MonoBehaviour {
     [Header("Prefab Assignments")] 
@@ -6,6 +7,7 @@ using UnityEngine;
     public GameObject garbagePrefab;
     public GameObject predatorPrefab;
     private float timer = 0f;
+    private bool canSpawn = true;
     private void Update() {
         timer += Time.deltaTime;
         if (timer >= Tuning.spawnInterval) 
@@ -40,6 +42,32 @@ using UnityEngine;
             mover = spawned.AddComponent<ObjectMover>();
         }   
         mover.direction = spawnOnLeft ? 1.0f : -1.0f; 
+    }
+
+    public void ClearAllSpawnedItems() {
+        GameObject[] foodItems = GameObject.FindGameObjectsWithTag("Food");
+        GameObject[] garbageItems = GameObject.FindGameObjectsWithTag("Garbage");
+        GameObject[] predatorItems = GameObject.FindGameObjectsWithTag("Predator");
+
+        foreach (var item in foodItems) {
+            if (item != null) Destroy(item);
+        }
+        foreach (var item in garbageItems) {
+            if (item != null) Destroy(item);
+        }
+        foreach (var item in predatorItems) {
+            if (item != null) Destroy(item);
+        }
+    }
+
+    public void StopSpawning() {
+        canSpawn = false;
+    }
+
+    public void ResetSpawner() {
+        canSpawn = true;
+        timer = 0f;
+        ClearAllSpawnedItems();
     }
 }
 public class ObjectMover : MonoBehaviour {
