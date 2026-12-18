@@ -77,12 +77,12 @@ public class PlayerState : MonoBehaviour
     }
 
     /// <summary>
-    /// Increases score by Tuning.foodScoreValue and multiplies scale by Tuning.growthFactor.
+    /// Increases score by Tuning.scorePerFood and multiplies scale by Tuning.growthFactor.
     /// Meant to be called from collision event handlers (Apex Mode).
     /// </summary>
     public void HandleFoodCollision()
     {
-        score += Tuning.foodScoreValue;
+        score += Tuning.scorePerFood;
         transform.localScale *= Tuning.growthFactor;
         currentScale = transform.localScale;
     }

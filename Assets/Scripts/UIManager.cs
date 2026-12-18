@@ -33,7 +33,7 @@ public class UIManager : MonoBehaviour
         playerState = FindObjectOfType<PlayerState>();
 
         // Ensure hearts array is initialized
-        if (hearts == null || hearts.Length == 0)
+        if (heartImages == null || heartImages.Length == 0)
         {
             heartImages = new Image[0];
         }

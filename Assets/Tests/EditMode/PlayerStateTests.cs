@@ -17,8 +17,6 @@ public class PlayerStateTests
     {
         // Arrange
         var playerState = new GameObject().AddComponent<PlayerState>();
-        float initialScale = 1.0f;
-
         // Act
         playerState.HandleFoodCollision();
 
@@ -122,29 +120,7 @@ public class PlayerStateTests
     }
 
     /// <summary>
-    /// Test 6: HandleFoodCollision increases score by foodScoreValue and multiplies scale by growthFactor.
-    /// </summary>
-    [Test]
-    public void FoodCollision_IncreasesScoreAndScale()
-    {
-        // Arrange
-        var playerState = new GameObject().AddComponent<PlayerState>();
-
-        // Act
-        playerState.HandleFoodCollision();
-
-        // Assert
-        Assert.AreEqual(Tuning.foodScoreValue, playerState.score, "Score should equal foodScoreValue");
-        Assert.AreEqual(Tuning.initialPlayerScale * Tuning.growthFactor, playerState.currentScale.x, "Scale X should be initialScale * growthFactor");
-        Assert.AreEqual(Tuning.initialPlayerScale * Tuning.growthFactor, playerState.currentScale.y, "Scale Y should be initialScale * growthFactor");
-        Assert.AreEqual(Tuning.initialPlayerScale * Tuning.growthFactor, playerState.currentScale.z, "Scale Z should be initialScale * growthFactor");
-
-        // Cleanup
-        Object.DestroyImmediate(playerState.gameObject);
-    }
-
-    /// <summary>
-    /// Test 7: Apex predator eating - player with larger scale eats predator and gains score/growth.
+    /// Test 6: Apex predator eating - player with larger scale eats predator and gains score/growth.
     /// </summary>
     [Test]
     public void ApexPredator_Eating()
@@ -171,7 +147,7 @@ public class PlayerStateTests
     }
 
     /// <summary>
-    /// Test 8: Win condition - score reaches winScore (150).
+    /// Test 7: Win condition - score reaches winScore (150).
     /// </summary>
     [Test]
     public void WinCondition_ReachesWinScore()

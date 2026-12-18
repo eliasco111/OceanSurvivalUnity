@@ -30,6 +30,9 @@ using UnityEngine;
         if (selectedType == ObjectType.Food || selectedType == ObjectType.Garbage) {
             spawned.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
         }
+        if (selectedType == ObjectType.Predator) {
+            spawned.transform.localScale = new Vector3(Tuning.predatorBaseScale, Tuning.predatorBaseScale, 1f);
+        }
         // Flip predator spawning from left edge to face right
         if (selectedType == ObjectType.Predator && spawnOnLeft) {
             SpriteRenderer sr = spawned.GetComponent<SpriteRenderer>();
