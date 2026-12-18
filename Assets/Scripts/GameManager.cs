@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Trigger Game Over state: disable player, stop spawning, show Game Over UI.
+    /// Trigger Game Over state: disable player movement, keep spawning, show Game Over UI.
     /// </summary>
     public void TriggerLose()
     {
@@ -65,17 +65,7 @@ public class GameManager : MonoBehaviour
             playerController.enabled = false;
         }
 
-        // Stop spawning
-        if (allSpawners != null)
-        {
-            foreach (var spawner in allSpawners)
-            {
-                if (spawner != null)
-                {
-                    spawner.StopSpawning();
-                }
-            }
-        }
+        // DO NOT call Spawner.StopSpawning() - Spawner MUST keep spawning items when losing
 
         // Show Game Over UI via UIManager
         if (uiManager != null)
@@ -86,11 +76,11 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Trigger Win state: stop spawning, disable hazards, show Win UI.
+    /// Trigger Win state: stop spawning, disable hazards, player remains enabled, show Win UI.
     /// </summary>
     public void TriggerWin()
     {
-        // Stop spawning
+        // Call Spawner.StopSpawning() - Spawner MUST stop spawning items when winning
         if (allSpawners != null)
         {
             foreach (var spawner in allSpawners)
@@ -102,12 +92,17 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        // Disable hazards (predators, etc.)
-        // Find all predator objects and disable them
-        GameObject[] predators = GameObject.FindGameObjectsWithTag("Predator");
-        foreach (var predator in predators)
+        // Disable hazards 
+        GameObject[] garbages = GameObject.FindGameObjectsWithTag("Garbage");
+        foreach (var garbage in garbages)
         {
-            predator.SetActive(false);
+            garbage.SetActive(false);
+        }
+
+        // PlayerController remains ENABLED so player can keep swimming around
+        if (playerController != null)
+        {
+            playerController.enabled = true;
         }
 
         // Show Win UI via UIManager
