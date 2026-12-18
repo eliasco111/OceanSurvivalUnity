@@ -20,26 +20,51 @@ public class UIManager : MonoBehaviour
     public Image[] heartImages;
 
     /// <summary>
+    /// Reference to the Game Over panel GameObject.
+    /// Assign in the Inspector: Game Over panel under Canvas.
+    /// </summary>
+    public GameObject gameOverPanel;
+
+    /// <summary>
+    /// Reference to the Win panel GameObject.
+    /// Assign in the Inspector: Win panel under Canvas.
+    /// </summary>
+    public GameObject winPanel;
+
+    /// <summary>
     /// Reference to the Exit button UI element.
     /// Assign in the Inspector: top-right Exit button.
     /// </summary>
     public Button exitButton;
 
     /// <summary>
-    /// Called before the first frame update. Initializes references.
+    /// Called before the first frame update. Initializes references and creates default UI panels if missing.
     /// </summary>
     private void Awake()
     {
         playerState = FindObjectOfType<PlayerState>();
 
-        // Ensure hearts array is initialized
+        // Ensure heart images array is initialized
         if (heartImages == null || heartImages.Length == 0)
         {
             heartImages = new Image[0];
         }
 
+        // Ensure UI panels exist (create default if not assigned)
+        Transform canvasTransform = FindCanvasTransform();
+        if (canvasTransform != null)
+        {
+            if (gameOverPanel == null)
+                gameOverPanel = CreateDefaultGameOverPanel(canvasTransform);
+            if (winPanel == null)
+                winPanel = CreateDefaultWinPanel(canvasTransform);
+        }
+
         // Initialize heart visibility based on starting lives
         UpdateHeartVisuals();
+
+        // Ensure panels are hidden at start
+        HideEndGamePanels();
 
         // Add listener to Exit button
         if (exitButton != null)
@@ -96,5 +121,114 @@ public class UIManager : MonoBehaviour
     private void Update()
     {
         UpdateHeartVisuals();
+    }
+
+    /// <summary>
+    /// Finds the main Canvas transform in the scene.
+    /// </summary>
+    /// <returns>Canvas transform, or null if not found.</returns>
+    private Transform FindCanvasTransform()
+    {
+        Canvas canvas = FindObjectOfType<Canvas>();
+        if (canvas != null)
+            return canvas.transform;
+        return null;
+    }
+
+    /// <summary>
+    /// Creates a default Game Over panel under the Canvas if one is not already assigned.
+    /// </summary>
+    /// <param name="canvasTransform">The Canvas transform to parent the panel under.</param>
+    /// <returns>The created Game Over panel.</returns>
+    private GameObject CreateDefaultGameOverPanel(Transform canvasTransform)
+    {
+        GameObject panel = new GameObject("GameOverPanel");
+        panel.transform.SetParent(canvasTransform, false);
+
+        // Add Image component as background
+        Image backgroundImage = panel.AddComponent<Image>();
+        backgroundImage.color = new Color(0f, 0f, 0f, 0.7f);
+
+        // Add Text component for "You Lose" message
+        Text loseText = panel.AddComponent<Text>();
+        loseText.font = Resources.GetBuiltinFont("Arial.ttf");
+        loseText.color = Color.red;
+        loseText.fontSize = 40;
+        loseText.alignment = TextAnchor.MiddleCenter;
+        loseText.text = "You're swimming with the fishes!\n- You Lose";
+
+        // RectTransform for layout
+        RectTransform rectTransform = panel.GetComponent<RectTransform>();
+        rectTransform.anchorMin = Vector2.zero;
+        rectTransform.anchorMax = Vector2.one;
+        rectTransform.sizeDelta = new Vector2(400, 200);
+        rectTransform.anchoredPosition = Vector2.zero;
+
+        return panel;
+    }
+
+    /// <summary>
+    /// Creates a default Win panel under the Canvas if one is not already assigned.
+    /// </summary>
+    /// <param name="canvasTransform">The Canvas transform to parent the panel under.</param>
+    /// <returns>The created Win panel.</returns>
+    private GameObject CreateDefaultWinPanel(Transform canvasTransform)
+    {
+        GameObject win = new GameObject("WinPanel");
+        win.transform.SetParent(canvasTransform, false);
+
+        // Add Image component as background
+        Image backgroundImage = win.AddComponent<Image>();
+        backgroundImage.color = new Color(0f, 0f, 0f, 0.7f);
+
+        // Add Text component for "You Win" message
+        Text winText = win.AddComponent<Text>();
+        winText.font = Resources.GetBuiltinFont("Arial.ttf");
+        winText.color = new Color(0.5f, 0.8f, 0.1f); // bright green/gold
+        winText.fontSize = 40;
+        winText.alignment = TextAnchor.MiddleCenter;
+        winText.text = "You have become the apex predator!\n- You Win!";
+
+        // RectTransform for layout
+        RectTransform rectTransform = win.GetComponent<RectTransform>();
+        rectTransform.anchorMin = Vector2.zero;
+        rectTransform.anchorMax = Vector2.one;
+        rectTransform.sizeDelta = new Vector2(400, 200);
+        rectTransform.anchoredPosition = Vector2.zero;
+
+        return win;
+    }
+
+    /// <summary>
+    /// Shows the Game Over panel and hides the Win panel.
+    /// </summary>
+    public void ShowGameOver()
+    {
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+        if (winPanel != null)
+            winPanel.SetActive(false);
+    }
+
+    /// <summary>
+    /// Shows the Win panel and hides the Game Over panel.
+    /// </summary>
+    public void ShowWin()
+    {
+        if (winPanel != null)
+            winPanel.SetActive(true);
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+    }
+
+    /// <summary>
+    /// Hides both the Game Over and Win panels.
+    /// </summary>
+    public void HideEndGamePanels()
+    {
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+        if (winPanel != null)
+            winPanel.SetActive(false);
     }
 }

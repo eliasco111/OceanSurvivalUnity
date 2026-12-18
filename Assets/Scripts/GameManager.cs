@@ -28,12 +28,6 @@ public class GameManager : MonoBehaviour
     private PlayerController playerController;
 
     /// <summary>
-    /// Reference to the Win/Lose UI canvases.
-    /// </summary>
-    public GameObject gameOverUI;
-    public GameObject winUI;
-
-    /// <summary>
     /// Called before the first frame update. Initializes references.
     /// </summary>
     private void Awake()
@@ -44,10 +38,6 @@ public class GameManager : MonoBehaviour
 
         // Find all Spawner instances in the scene
         allSpawners = FindObjectsOfType<Spawner>();
-
-        // Ensure UI panels are hidden at start
-        if (gameOverUI != null) gameOverUI.SetActive(false);
-        if (winUI != null) winUI.SetActive(false);
     }
 
     /// <summary>
@@ -59,6 +49,9 @@ public class GameManager : MonoBehaviour
         {
             ResetGame();
         }
+
+        // Check win/lose conditions each frame
+        CheckWinLossConditions();
     }
 
     /// <summary>
@@ -84,12 +77,10 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        // Show Game Over UI
-        if (gameOverUI != null) gameOverUI.SetActive(true);
-
-        // Update heart visuals to show 0 lives
+        // Show Game Over UI via UIManager
         if (uiManager != null)
         {
+            uiManager.ShowGameOver();
             uiManager.UpdateHeartVisuals(0);
         }
     }
@@ -119,8 +110,11 @@ public class GameManager : MonoBehaviour
             predator.SetActive(false);
         }
 
-        // Show Win UI
-        if (winUI != null) winUI.SetActive(true);
+        // Show Win UI via UIManager
+        if (uiManager != null)
+        {
+            uiManager.ShowWin();
+        }
     }
 
     /// <summary>
@@ -153,14 +147,34 @@ public class GameManager : MonoBehaviour
             playerController.enabled = true;
         }
 
-        // Hide Win/Lose UI panels
-        if (gameOverUI != null) gameOverUI.SetActive(false);
-        if (winUI != null) winUI.SetActive(false);
+        // Hide End Game panels via UIManager
+        if (uiManager != null)
+        {
+            uiManager.HideEndGamePanels();
+        }
 
         // Update heart visuals to show 3 lives
         if (uiManager != null)
         {
             uiManager.UpdateHeartVisuals(3);
+        }
+    }
+
+    /// <summary>
+    /// Called each frame to check win/lose conditions.
+    /// </summary>
+    private void CheckWinLossConditions()
+    {
+        // Check Lose condition: lives reach 0
+        if (playerState != null && playerState.currentLives <= 0)
+        {
+            TriggerLose();
+        }
+
+        // Check Win condition: score reaches winScore
+        if (playerState != null && playerState.score >= Tuning.winScore)
+        {
+            TriggerWin();
         }
     }
 }
